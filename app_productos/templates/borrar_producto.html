@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Borrado de Producto Petco</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #dc3545; margin-bottom: 20px; }
+        p { margin-bottom: 25px; font-size: 1.1em; }
+        .btn { padding: 12px 20px; text-decoration: none; color: white; margin: 8px; border-radius: 5px; transition: background-color 0.3s ease; display: inline-block; }
+        .confirmar { background-color: #dc3545; border: none; cursor: pointer; font-size: 16px; }
+        .confirmar:hover { background-color: #c82333; }
+        .cancelar { background-color: #6c757d; }
+        .cancelar:hover { background-color: #5a6268; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¿Estás seguro de borrar el producto?</h1>
+        <p><strong>Producto:</strong> {{ producto.nombre_producto }}</p>
+        <p><strong>Categoría:</strong> {{ producto.categoria }}</p>
+        <p><strong>Precio:</strong> ${{ producto.precio|floatformat:2 }}</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn confirmar">Sí, Borrar</button>
+            <a href="{% url 'inicio' %}" class="btn cancelar">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>

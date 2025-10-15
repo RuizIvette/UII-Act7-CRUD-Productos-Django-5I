@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Productos Petco</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #0056b3; text-align: center; margin-bottom: 25px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .btn { margin: 5px; padding: 8px 12px; text-decoration: none; color: white; border-radius: 5px; transition: background-color 0.3s ease; }
+        .ver { background-color: #17a2b8; }
+        .editar { background-color: #28a745; }
+        .borrar { background-color: #dc3545; }
+        .agregar { background-color: #007bff; display: inline-block; margin: 20px 0; padding: 12px 20px; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .agregar:hover { background-color: #0056b3; }
+        .btn:hover { opacity: 0.9; }
+        .empty-message { text-align: center; color: #6c757d; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Catálogo de Productos Petco</h1>
+        <a href="{% url 'agregar_producto' %}" class="btn agregar">Agregar Nuevo Producto</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.nombre_producto }}</td>
+                    <td>{{ producto.categoria }}</td>
+                    <td>${{ producto.precio|floatformat:2 }}</td>
+                    <td>{{ producto.stock }}</td>
+                    <td>
+                        <a href="{% url 'ver_producto' producto.id %}" class="btn ver">Ver</a>
+                        <a href="{% url 'editar_producto' producto.id %}" class="btn editar">Editar</a>
+                        <a href="{% url 'borrar_producto' producto.id %}" class="btn borrar">Borrar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-message">No hay productos registrados en Petco.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
